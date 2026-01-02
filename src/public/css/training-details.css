@@ -1,0 +1,96 @@
+/* --- Main Layout & Background --- */
+.main-content {
+    margin-left: 250px; /* Adjust to your sidebar's width */
+    padding: 2rem;
+    background-color: #f8f9fa;
+}
+
+/* --- Page Header --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.training-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #212529;
+}
+
+.training-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+.training-meta i {
+    margin-right: 0.5rem;
+    color: #0d6efd;
+}
+
+/* --- Reusable Card Style --- */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    background-color: #fff;
+}
+
+.card-header {
+    font-weight: 600;
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 1rem 1.25rem;
+    color: #343a40;
+}
+
+.card-header i {
+    margin-right: 0.5rem;
+    color: #0d6efd;
+}
+
+.card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+/* --- Statistics Card Styling --- */
+.stat-item {
+    text-align: center;
+    padding: 0.5rem 0;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+/* --- Participant Submission Table --- */
+.submission-table-wrapper {
+    max-height: 300px; /* Allow scrolling for long lists */
+    overflow-y: auto;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}

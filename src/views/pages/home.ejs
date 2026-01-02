@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="<%= getLocale() %>">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= __('brand_name') %> - National Disaster Training Monitoring Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css' rel='stylesheet' />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Teko:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+
+</head>
+
+<body>
+
+
+    <nav id="sajagNavbar" class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="/images/ndma.png" alt="NDMA Logo" class="brand-logo">
+                <div class="brand-text-wrapper">
+                    <span class="brand-name-en">SAJAG</span>
+                    <span class="brand-name-hi">सजग</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="/"><%= __('nav_home') %></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#main-content"><%= __('nav_map') %></a></li>
+                    <li class="nav-item"><a class="nav-link" href="/learn-public"><%= __('nav_learn') %></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#main-content"><%= __('nav_score') %></a></li>
+                </ul>
+                <div class="d-flex align-items-center mt-3 mt-lg-0">
+                    <!-- Language Switcher -->
+                    <div class="dropdown me-3">
+                        <% 
+                            // This map connects the code 'ta' to the name 'தமிழ்'
+                            const langNames = {
+                                'en': 'English',
+                                'hi': 'हिंदी',
+                                'bn': 'বাংলা',
+                                'ta': 'தமிழ்'
+                            };
+                            const currentLang = getLocale();
+                        %>
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe"></i> <%= langNames[currentLang] || 'English' %>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="langDropdown">
+                            <li><a class="dropdown-item" href="?lang=en">English</a></li>
+                            <li><a class="dropdown-item" href="?lang=hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="?lang=bn">বাংলা</a></li>
+                            <li><a class="dropdown-item" href="?lang=ta">தமிழ்</a></li>
+                        </ul>
+                    </div>
+
+                    <% if (user) { %>
+                        <a href="/dashboard" class="btn btn-register"><%= __('btn_dashboard') %></a>
+                        <a href="/api/auth/logout" class="nav-link ms-3"><%= __('btn_logout') %></a>
+                        <% } else { %>
+                            <a href="/api/auth/login" class="nav-link me-3"><%= __('btn_login') %></a>
+                            <a href="/api/auth/register" class="btn btn-register"><%= __('btn_register') %></a>
+                            <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="main-content" class="dashboard-section">
+            <div class="container">
+                <div class="ticker-bar animated">
+                    <div class="ticker-label"><%= __('hero_ticker_label') %></div>
+                    <div class="ticker-content">
+                        <span>
+                            Flood preparedness drill ongoing in Cuttack, Odisha &nbsp; • &nbsp; Earthquake safety
+                            training completed in Guwahati, Assam &nbsp; • &nbsp; New landslide mitigation module added
+                            to the Learn portal... &nbsp;
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="map-card animated" style="transition-delay: 0.1s;">
+                            <!-- UPDATED MAP FILTERS WITH TRANSLATIONS -->
+                            <div class="btn-group map-filters" role="group" id="map-filter-group">
+                                <button type="button" class="btn btn-sm active" data-filter="All"><%= __('map_filter_all') %></button>
+                                <button type="button" class="btn btn-sm" data-filter="Earthquake"><%= __('map_filter_earthquake') %></button>
+                                <button type="button" class="btn btn-sm" data-filter="Flood"><%= __('map_filter_flood') %></button>
+                                <button type="button" class="btn btn-sm" data-filter="Cyclone"><%= __('map_filter_cyclone') %></button>
+                                <button type="button" class="btn btn-sm" data-filter="Landslide"><%= __('map_filter_landslide') %></button>
+                                <button type="button" class="btn btn-sm " data-filter="CBRN"><%= __('map_filter_cbrn') %></button>  
+                            </div>
+                            <div id="map" data-token="<%= MAPBOX_ACCESS_TOKEN %>"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="sidebar-widget animated" style="transition-delay: 0.2s;">
+                            <h5 class="widget-title"><i class="fas fa-chart-line"></i><%= __('national_impact') %></h5>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="stat-card">
+                                        <div class="stat-number"
+                                            data-target="<%= typeof totalTrainings !== 'undefined' ? totalTrainings : 0 %>">
+                                            <%= typeof totalTrainings !=='undefined' ? totalTrainings : 0 %>
+                                        </div>
+                                        <div class="stat-label"><%= __('hero_stat_trainings') %></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-card">
+                                        <div class="stat-number"
+                                            data-target="<%= typeof totalParticipants !== 'undefined' ? totalParticipants : 0 %>">
+                                            <%= typeof totalParticipants !=='undefined' ? totalParticipants : 0 %>
+                                        </div>
+                                        <div class="stat-label"><%= __('hero_stat_participants') %></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-card">
+                                        <div class="stat-number"
+                                            data-target="<%= typeof activePartners !== 'undefined' ? activePartners : 0 %>">
+                                            <%= typeof activePartners !=='undefined' ? activePartners : 0 %>
+                                        </div>
+                                        <div class="stat-label"><%= __('hero_stat_partners') %></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget animated" style="transition-delay: 0.3s;"
+                            id="lookup-section-sidebar">
+                            <%# Changed ID slightly to avoid conflict if needed %>
+                                <h5 class="widget-title"><i class="fas fa-clipboard-check"></i> <%= __('lookup_title') %></h5>
+                                <p class="section-subtitle mb-3" style="font-size: 0.9rem;"><%= __('lookup_subtitle') %></p>
+                                <%# Adjusted text style/margin %>
+                                    <div class="card lookup-card" id="lookupCard">
+                                       <form id="lookupForm">
+                                            <div class="input-group">
+                                
+                <input type="email" class="form-control form-control-md" name="email"
+                                                    placeholder="<%= __('lookup_placeholder') %>" required>
+                         
+                       <%# Adjusted placeholder/size %>
+                                                    <button class="btn btn-register btn-md" type="submit"><%= __('lookup_btn') %></button> <%# Adjusted size/text %>
+       
+                                     </div>
+                                        </form>
+                                        <div id="lookupMessage" class="mt-2" style="font-size: 0.85rem;"></div>
+                                        <%# Adjusted margin/size %>
+                                    </div>
+                        </div>
+                    </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+                <h2 class="section-title-light animated"><%= __('about_title') %></h2>
+                <p class="section-subtitle-light animated"><%= __('about_subtitle') %></p>
+
+                <div class="process-flow animated" style="transition-delay: 0.2s;">
+                    <svg class="flow-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10"
+                        preserveAspectRatio="none">
+                        <path d="M 5,5 Q 30,0 50,5 T 95,5" stroke="rgba(245, 166, 35, 0.5)" stroke-width="1.5"
+                            fill="none" stroke-linecap="round" />
+                    </svg>
+
+                    <div class="process-step">
+                        <div class="process-icon"><i class="fas fa-handshake-angle"></i></div>
+                        <h4 class="process-title"><%= __('step_onboarding') %></h4>
+                        <p class="process-text"><%= __('step_onboarding_desc') %></p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon"><i class="fas fa-chalkboard-user"></i></div>
+                        <h4 class="process-title"><%= __('step_training') %></h4>
+                        <p class="process-text"><%= __('step_training_desc') %></p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <h4 class="process-title"><%= __('step_monitor') %></h4>
+                        <p class="process-text"><%= __('step_monitor_desc') %></p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon"><i class="fas fa-clipboard-check"></i></div>
+                        <h4 class="process-title"><%= __('step_assess') %></h4>
+                        <p class="process-text"><%= __('step_assess_desc') %></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="learn-section" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5 animated">
+                    <h2 class="section-title"><%= __('learn_title') %></h2>
+                    <p class="section-subtitle"><%= __('learn_subtitle') %></p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 animated" style="transition-delay: 0.1s;">
+                        <a href="/learn-public" class="learn-card">
+                            <div class="learn-icon"><i class="fas fa-house-flood-water"></i></div>
+                            <h3 class="learn-title"><%= __('learn_card_flood') %></h3>
+                            <p class="learn-text"><%= __('learn_card_flood_desc') %></p>
+                        </a>
+                    </div>
+                    <div class="col-md-4 animated" style="transition-delay: 0.2s;">
+                        <a href="/learn-public" class="learn-card">
+                            <div class="learn-icon"><i class="fas fa-house-crack"></i></div>
+                            <h3 class="learn-title"><%= __('learn_card_quake') %></h3>
+                            <p class="learn-text"><%= __('learn_card_quake_desc') %></p>
+                        </a>
+                    </div>
+                    <div class="col-md-4 animated" style="transition-delay: 0.3s;">
+                        <a href="/learn-public" class="learn-card">
+                            <div class="learn-icon"><i class="fas fa-kit-medical"></i></div>
+                            <h3 class="learn-title"><%= __('learn_card_firstaid') %></h3>
+                            <p class="learn-text"><%= __('learn_card_firstaid_desc') %></p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <img src="/images/ndma.png" alt="NDMA Logo" class="footer-logo">
+            <p>&copy; <%= new Date().getFullYear() %> Project SAJAG | National Disaster Management Authority, Government
+                    of India.</p>
+            <a href="#" class="footer-link">Back to Top</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <script src="/js/participant.js"></script>
+    <script src="/js/ticker.js"></script>
+    <script src="/js/home.js"></script>
+    <script src="/js/publicMap.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Scroll-triggered animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animated').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scrolling for nav links
+            document.querySelectorAll('a.nav-link[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,383 @@
+/* public/css/dashboard.css */
+
+/* --- Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* --- CSS Variables for Easy Theming --- */
+:root {
+    --sidebar-bg: #111827;
+    --sidebar-link-color: #9CA3AF;
+    --sidebar-link-hover-bg: #374151;
+    --sidebar-link-active-bg: #1F2937;
+    --content-bg: #F9FAFB;
+    --card-bg: #FFFFFF;
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --border-color: #E5E7EB;
+    --primary-accent: #3B82F6;
+    --primary-accent-light: #DBEAFE;
+    --danger-color: #EF4444;
+    --success-color: #22C55E;
+}
+
+/* --- Base Styles --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--content-bg);
+    color: var(--text-primary);
+    display: flex;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+/* --- Main Layout: Sidebar + Content --- */
+/* .sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+} */
+
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* --- Sidebar Specifics --- */
+/* .sidebar-header {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--sidebar-link-color);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+    background-color: var(--sidebar-link-hover-bg);
+    color: white;
+}
+
+.sidebar-nav a.active {
+    background-color: var(--sidebar-link-active-bg);
+    color: white;
+} */
+
+/* --- Header Section --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.header-actions .btn {
+    margin-left: 0.5rem;
+}
+
+/* --- KPI Stat Cards --- */
+.stat-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-right: 1rem;
+}
+
+.stat-card .icon-primary { background-color: var(--primary-accent-light); color: var(--primary-accent); }
+.stat-card .icon-success { background-color: #D1FAE5; color: var(--success-color); }
+.stat-card .icon-danger { background-color: #FEE2E2; color: var(--danger-color); }
+
+
+.stat-card .card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.stat-card .card-text {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+
+/* --- General Card Styling (for Map, Charts, Tables) --- */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+#map {
+    height: 450px; /* Adjusted height */
+    border-radius: 8px;
+}
+
+
+/* --- Table Styling --- */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.table thead th {
+    background-color: var(--content-bg);
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem 1rem;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f3f4f6;
+}
+
+.table td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* --- Announcements --- */
+.announcement-bar {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    background-color: var(--primary-accent-light);
+    border: 1px solid var(--primary-accent);
+    color: #1E40AF;
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        /* In a real app, this would be a toggleable menu */
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+/* Add this to your dashboard.css file */
+/* .sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav {
+    flex-grow: 1; 
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--sidebar-link-color);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+} */
+
+/* .logout-link:hover {
+    background-color: #c81e1e; 
+    color: white;
+} */
+/* public/css/dashboard.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --sidebar-bg: #111827;
+    --sidebar-link-color: #9CA3AF;
+    --sidebar-link-hover-bg: #374151;
+    --sidebar-link-active-bg: #1F2937;
+    --content-bg: #F9FAFB;
+    --card-bg: #FFFFFF;
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --border-color: #E5E7EB;
+    --primary-accent: #3B82F6;
+    --danger-color: #EF4444;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--content-bg);
+    color: var(--text-primary);
+    display: flex;
+}
+
+/* .sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+} */
+
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* .sidebar-header {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--sidebar-link-color);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+    background-color: var(--sidebar-link-hover-bg);
+    color: white;
+}
+
+.sidebar-nav a.active {
+    background-color: var(--sidebar-link-active-bg);
+    color: white;
+}
+
+.sidebar-divider {
+    margin: 1rem 0;
+    border-color: var(--sidebar-link-hover-bg);
+}
+
+.sidebar-footer {
+    border-top: 1px solid var(--sidebar-link-hover-bg);
+    padding-top: 1rem;
+}
+
+.sidebar-user-info {
+    padding: 0 0.5rem 1rem 0.5rem;
+    line-height: 1.4;
+}
+
+.sidebar-user-info .welcome-text {
+    font-weight: 600;
+    color: white;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-info .role-text {
+    font-size: 0.85rem;
+    color: var(--sidebar-link-color);
+    text-transform: capitalize;
+    display: block;
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--sidebar-link-color);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.logout-link:hover {
+    background-color: var(--danger-color);
+    color: white;
+} */

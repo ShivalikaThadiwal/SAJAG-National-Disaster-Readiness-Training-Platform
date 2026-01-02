@@ -1,0 +1,22 @@
+{
+    "Punjab": {
+        "themes": ["Flood"],
+        "vulnerability_score": 0.9,
+        "population": 100 
+    },
+    "Maharashtra": {
+        "themes": ["Flood"],
+        "vulnerability_score": 0.8,
+        "population": 100
+    },
+    "Guwahati": {
+        "themes": ["Earthquake", "Flood"],
+        "vulnerability_score": 0.9,
+        "population": 100
+    },
+    "Himachal Pradesh": {
+        "themes": ["Landslides"],
+        "vulnerability_score": 0.7,
+        "population": 100
+    }
+}
